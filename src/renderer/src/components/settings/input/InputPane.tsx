@@ -6,6 +6,7 @@ import { getInputPaneSearchEntries } from './input-search'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { isDefaultPrimarySelectionMiddleClickPasteUserAgent } from '@/hooks/clipboard/primary-selection/usePrimarySelectionPaste'
 import { useTranslate } from '@/i18n/use-translate'
+import { BuiltinImeSettings } from './BuiltinImeSettings'
 
 type InputPaneProps = {
   settings: GlobalSettings
@@ -19,46 +20,49 @@ export function InputPane({ settings, updateSettings }: InputPaneProps): React.J
     isDefaultPrimarySelectionMiddleClickPasteUserAgent()
 
   return (
-    <SettingsGroup>
-      <SearchableSetting
-        title={t(
-          'auto.components.settings.InputPane.dc26974909',
-          'Middle-click paste from selection'
-        )}
-        description={t(
-          'auto.components.settings.InputPane.db15068196',
-          'Uses the Linux selection clipboard or a private buffer elsewhere. On by default on Linux and macOS.'
-        )}
-        keywords={getInputPaneSearchEntries()[0]?.keywords}
-        className="flex items-center justify-between gap-4 py-2"
-      >
-        <div className="space-y-0.5">
-          <Label>
-            {t(
-              'auto.components.settings.InputPane.dc26974909',
-              'Middle-click paste from selection'
-            )}
-          </Label>
-          <p className="text-xs text-muted-foreground">
-            {t(
-              'auto.components.settings.InputPane.db15068196',
-              'Uses the Linux selection clipboard or a private buffer elsewhere. On by default on Linux and macOS.'
-            )}
-          </p>
-        </div>
-        <Switch
-          aria-label={t(
+    <div className="space-y-6">
+      <SettingsGroup>
+        <SearchableSetting
+          title={t(
             'auto.components.settings.InputPane.dc26974909',
             'Middle-click paste from selection'
           )}
-          checked={enabled}
-          onCheckedChange={(checked) =>
-            updateSettings({
-              primarySelectionMiddleClickPaste: checked
-            })
-          }
-        />
-      </SearchableSetting>
-    </SettingsGroup>
+          description={t(
+            'auto.components.settings.InputPane.db15068196',
+            'Uses the Linux selection clipboard or a private buffer elsewhere. On by default on Linux and macOS.'
+          )}
+          keywords={getInputPaneSearchEntries()[0]?.keywords}
+          className="flex items-center justify-between gap-4 py-2"
+        >
+          <div className="space-y-0.5">
+            <Label>
+              {t(
+                'auto.components.settings.InputPane.dc26974909',
+                'Middle-click paste from selection'
+              )}
+            </Label>
+            <p className="text-xs text-muted-foreground">
+              {t(
+                'auto.components.settings.InputPane.db15068196',
+                'Uses the Linux selection clipboard or a private buffer elsewhere. On by default on Linux and macOS.'
+              )}
+            </p>
+          </div>
+          <Switch
+            aria-label={t(
+              'auto.components.settings.InputPane.dc26974909',
+              'Middle-click paste from selection'
+            )}
+            checked={enabled}
+            onCheckedChange={(checked) =>
+              updateSettings({
+                primarySelectionMiddleClickPaste: checked
+              })
+            }
+          />
+        </SearchableSetting>
+      </SettingsGroup>
+      <BuiltinImeSettings />
+    </div>
   )
 }

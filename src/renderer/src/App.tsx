@@ -67,6 +67,12 @@ const SkillFreshnessNudge = lazy(() =>
   }))
 )
 
+const BuiltinImeOverlay = lazy(() =>
+  import('./components/builtin-ime/BuiltinImeOverlay').then((module) => ({
+    default: module.BuiltinImeOverlay
+  }))
+)
+
 // Local browser pages and the Space window have no event source on paired web clients.
 const desktop = !isWebClientLocation()
 const showsDockBadge = isMac && desktop
@@ -216,6 +222,9 @@ function App(): React.JSX.Element {
           <Toaster closeButton toastOptions={{ className: 'font-sans text-sm' }} />,
           document.body
         )}
+        <LazyBackgroundService boundaryId="app.background.builtin-ime">
+          <BuiltinImeOverlay />
+        </LazyBackgroundService>
       </TooltipProvider>
       {!managedAuthBlocked && (
         <>

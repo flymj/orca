@@ -23,6 +23,13 @@ export function primaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://code.claude.com/docs/en/agent-teams'
     },
     {
+      id: 'aerie',
+      label: translate('auto.lib.agent.catalog.aerie_label', 'Aerie'),
+      cmd: 'aerie',
+      searchAliases: ['aerie', 'aerie-tui', 'flyclaw'],
+      homepageUrl: ''
+    },
+    {
       id: 'openclaude',
       label: translate('auto.lib.agent.catalog.a5fc0cb622', 'OpenClaude'),
       cmd: 'openclaude',
