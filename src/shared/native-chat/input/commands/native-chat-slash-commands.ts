@@ -166,6 +166,22 @@ const OPENCODE_COMMANDS: readonly SlashCommandSuggestion[] = [
   { name: 'export', description: 'Export the session in Terminal', opensInTerminal: true }
 ]
 
+const AERIE_COMMANDS: readonly SlashCommandSuggestion[] = [
+  { name: 'clear', description: 'Clear the conversation' },
+  { name: 'compact', description: 'Compact conversation context' },
+  { name: 'init', description: 'Create or update AGENTS.md' },
+  { name: 'review', description: 'Review the current changes', argumentHint: '[target or focus]' },
+  { name: 'plan', description: 'Create a read-only implementation plan', argumentHint: '<task>' },
+  { name: 'case', description: 'Start a structured case investigation', argumentHint: '<request>' },
+  { name: 'retro', description: 'Run a session retrospective', argumentHint: '[focus]' },
+  { name: 'memory', description: 'Inspect or manage session memory' },
+  { name: 'remember', description: 'Save a fact or preference to memory' },
+  { name: 'forget-memory', description: 'Remove an item from memory' },
+  { name: 'loop', description: 'Manage a session loop' },
+  { name: 'resume-run', description: 'Resume an interrupted run' },
+  { name: 'skills-reload', description: 'Reload discovered skills' }
+]
+
 const COMMANDS_BY_AGENT: Partial<Record<AgentType, readonly SlashCommandSuggestion[]>> = {
   claude: [
     ...CLAUDE_COMMANDS,
@@ -175,7 +191,8 @@ const COMMANDS_BY_AGENT: Partial<Record<AgentType, readonly SlashCommandSuggesti
   codex: CODEX_COMMANDS,
   omp: OMP_COMMANDS,
   opencode: OPENCODE_COMMANDS,
-  opencode2: OPENCODE_COMMANDS
+  opencode2: OPENCODE_COMMANDS,
+  aerie: AERIE_COMMANDS
 }
 
 /** Known slash commands for an agent, falling back to a small common set so the
