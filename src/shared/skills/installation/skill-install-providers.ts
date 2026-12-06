@@ -283,6 +283,13 @@ export const SKILL_INSTALL_PROVIDERS = Object.freeze([
     displayName: 'Reasonix',
     globalSegments: null,
     workspaceSegments: null
+  },
+  {
+    id: 'aerie',
+    displayName: 'Aerie',
+    globalSegments: ['.aerie', 'skills'],
+    workspaceSegments: ['.aerie', 'skills'],
+    homeEnv: 'AERIE_HOME'
   }
 ] satisfies SkillInstallProviderEntry[])
 

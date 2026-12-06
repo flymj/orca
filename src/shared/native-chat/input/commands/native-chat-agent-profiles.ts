@@ -163,7 +163,27 @@ const NATIVE_CHAT_AGENT_PROFILES: Record<NativeChatAgent, NativeChatAgentProfile
     expandsSlashCommandsFromText: true
   },
   // Orca knows no Qoder CN skill folders yet; live sessions report their own commands.
-  'qoder-cn': null
+  'qoder-cn': null,
+  // Aerie reads ~/.aerie/skills and shared .agents/skills; live ACP sessions also publish
+  // runtime commands and skills via available_commands_update.
+  aerie: {
+    skillPrefix: '/',
+    skillSourceOwner: 'aerie',
+    expandsSlashCommandsFromText: true,
+    textDrivenCommands: [
+      'init',
+      'review',
+      'plan',
+      'case',
+      'retro',
+      'memory',
+      'remember',
+      'forget-memory',
+      'loop',
+      'resume-run',
+      'skills-reload'
+    ]
+  }
 }
 
 /** Whether `skill` under `source` reaches `profile`'s agent: shared roots unless the profile sets
