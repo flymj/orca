@@ -23,16 +23,18 @@ export function AgentNotOnPathNotice({ agent }: { agent: AgentCatalogEntry }) {
           }}
         />
       </span>
-      <Button
-        type="button"
-        variant="outline"
-        size="xs"
-        className="shrink-0"
-        onClick={(event) => openAppHttpLink(agent.homepageUrl, { event })}
-      >
-        {t('auto.components.onboarding.AgentStep.9c163bb0e0', 'Install instructions')}
-        <ExternalLink className="size-3" />
-      </Button>
+      {agent.homepageUrl ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="xs"
+          className="shrink-0"
+          onClick={(event) => openAppHttpLink(agent.homepageUrl, { event })}
+        >
+          {t('auto.components.onboarding.AgentStep.9c163bb0e0', 'Install instructions')}
+          <ExternalLink className="size-3" />
+        </Button>
+      ) : null}
     </div>
   )
 }

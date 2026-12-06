@@ -35,6 +35,12 @@ export const BITBUCKET_IPC_CHANNELS = [
 export const EXPORT_IPC_CHANNELS = ['export:html-to-pdf'] as const
 export const FEEDBACK_IPC_CHANNELS = ['feedback:submit'] as const
 export const LINK_PREVIEW_IPC_CHANNELS = ['linkPreview:get'] as const
+export const BUILTIN_IME_IPC_CHANNELS = [
+  'builtinIme:getConfig',
+  'builtinIme:readIndex',
+  'builtinIme:readDictionary',
+  'builtinIme:readBigram'
+] as const
 
 export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(ORCA_UNINSTALL_IPC_CHANNELS, async (ipc) => {
@@ -64,5 +70,9 @@ export function registerLazyRareIpcHandlers(store: Store): void {
   registerLazyIpcHandleGroup(LINK_PREVIEW_IPC_CHANNELS, async (ipc) => {
     const { registerLinkPreviewHandlers } = await import('../link-preview')
     registerLinkPreviewHandlers(ipc)
+  })
+  registerLazyIpcHandleGroup(BUILTIN_IME_IPC_CHANNELS, async (ipc) => {
+    const { registerBuiltinImeHandlers } = await import('../builtin-ime')
+    registerBuiltinImeHandlers(ipc)
   })
 }
