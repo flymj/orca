@@ -28,5 +28,22 @@ export const getInputPaneSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.input.search.26c83b06c5', 'linux'),
       ...translateSearchKeyword('auto.components.settings.input.search.886597d6b3', 'macos')
     ]
+  },
+  {
+    title: 'Built-in input method (Pinyin / Wubi)',
+    description:
+      'Pinyin and Wubi86 typing inside Orca with dictionary, fuzzy syllables, user learning, and sentence bigram model.',
+    keywords: [
+      'ime',
+      'input method',
+      'chinese',
+      'pinyin',
+      'wubi',
+      'wubi86',
+      'dictionary',
+      'fuzzy',
+      'bigram',
+      'linux'
+    ]
   }
 ])

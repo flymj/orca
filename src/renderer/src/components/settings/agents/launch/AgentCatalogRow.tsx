@@ -272,19 +272,21 @@ export function AgentCatalogRow({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-44">
-              <DropdownMenuItem asChild>
-                <a
-                  href={homepageUrl}
-                  target="_blank"
-                  onClick={openAppHttpLinkFromAnchor}
-                  rel="noopener noreferrer"
-                >
-                  {isDetected
-                    ? t('auto.components.settings.AgentsPane.fe4d630c94', 'Docs')
-                    : t('auto.components.settings.AgentsPane.f95b5c79b8', 'Install')}
-                  <ExternalLink className="ml-auto size-3" />
-                </a>
-              </DropdownMenuItem>
+              {homepageUrl ? (
+                <DropdownMenuItem asChild>
+                  <a
+                    href={homepageUrl}
+                    target="_blank"
+                    onClick={openAppHttpLinkFromAnchor}
+                    rel="noopener noreferrer"
+                  >
+                    {isDetected
+                      ? t('auto.components.settings.AgentsPane.fe4d630c94', 'Docs')
+                      : t('auto.components.settings.AgentsPane.f95b5c79b8', 'Install')}
+                    <ExternalLink className="ml-auto size-3" />
+                  </a>
+                </DropdownMenuItem>
+              ) : null}
             </DropdownMenuContent>
           </DropdownMenu>
           <AgentRowDetailsToggle
