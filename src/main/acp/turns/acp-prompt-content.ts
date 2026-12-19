@@ -29,6 +29,7 @@ import { acpAgentName } from '../session/acp-structured-agent-definitions'
 import type { AcpStructuredConnection } from '../process/acp-structured-connection'
 import { acpSessionAcceptsImages } from '../protocol/acp-image-capability'
 import type { ContentBlock } from '../generated/acp-protocol.generated'
+import { fitAerieCodingPrompt } from '../../aerie/aerie-coding-message'
 import { acpFileMentionLinks } from './acp-file-mention-links'
 
 // Reserve space for the JSON-RPC envelope around the prompt blocks.
@@ -305,12 +306,13 @@ export async function acpDispatchPrompt(
       session.spec.dialect.linksFileMentions ? session.cwd : undefined,
       prependedContext ? ownMentionTexts(body.blocks, prependedContext) : undefined
     )
-    return session.spec.dialect.gluesTextBlocks
-      ? separatedTextBlocks(
-          blocks,
-          prependedContext && 'blocks' in prependedContext ? prependedContext.blocks : 0
-        )
+    const prependedBlocks =
+      prependedContext && 'blocks' in prependedContext ? prependedContext.blocks : 0
+    const prepared = session.spec.dialect.gluesTextBlocks
+      ? separatedTextBlocks(blocks, prependedBlocks)
       : blocks
+    // Only Aerie's coding run rejects over-limit UTF-16 user messages before the model starts.
+    return session.spec.agent === 'aerie' ? fitAerieCodingPrompt(session.cwd, prepared) : prepared
   } catch (error) {
     if (error instanceof AcpPromptContentError) {
       return agentSessionFailureWords(error.failure, {
