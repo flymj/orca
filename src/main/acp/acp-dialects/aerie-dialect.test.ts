@@ -61,4 +61,30 @@ describe('AERIE_ACP_DIALECT', () => {
       })
     ).toMatchObject({ rawOutput: { exit_code: 0, exitCode: 0, stdout: 'ok' } })
   })
+
+  it('refuses an MCP server form the card would cut off, and answers one it shows whole', () => {
+    const form = (count: number) => ({
+      mode: 'form',
+      message: 'MCP · knowloom',
+      _meta: { aerieMcpServer: 'knowloom' },
+      requestedSchema: {
+        type: 'object',
+        required: ['q1'],
+        properties: Object.fromEntries(
+          Array.from({ length: count }, (_, index) => [
+            `q${index + 1}`,
+            { type: 'string', title: `Field ${index + 1}` }
+          ])
+        )
+      }
+    })
+    expect(() => AERIE_ACP_DIALECT.request?.('elicitation/create', form(5))).toThrow(/more fields/)
+    const shown = AERIE_ACP_DIALECT.request?.('elicitation/create', form(1))
+    expect(
+      shown?.reply({
+        kind: 'answers',
+        answers: [{ questionId: 'q1', optionIds: [], other: 'docs' }]
+      })
+    ).toEqual({ action: 'accept', content: { q1: 'docs' } })
+  })
 })

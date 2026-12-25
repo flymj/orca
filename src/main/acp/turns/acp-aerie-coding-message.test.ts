@@ -7,7 +7,8 @@ import { AERIE_LAUNCH_SPEC } from '../../aerie/aerie-acp-launch-spec'
 import {
   AERIE_CODING_MESSAGE_LIMIT,
   aerieControlledCodingLimitError,
-  aeriePromptIntent
+  aeriePromptIntent,
+  fitAerieCodingPrompt
 } from '../../aerie/aerie-coding-message'
 import { ANTIGRAVITY_LAUNCH_SPEC } from '../../antigravity/antigravity-acp-launch-spec'
 import type { ContentBlock } from '../generated/acp-protocol.generated'
@@ -108,4 +109,16 @@ it('does not rewrite another agent when its launch message is over the Aerie lim
   const text = `Other agent.\n${'x'.repeat(AERIE_CODING_MESSAGE_LIMIT)}`
   expect(await sent('antigravity', cwd, text)).toEqual([{ type: 'text', text }])
   expect(await taskFile(cwd)).toBeNull()
+})
+
+it('spills over-limit text beside an image and keeps the image', async () => {
+  const cwd = await folder()
+  const image = { type: 'image' as const, data: 'aGk=', mimeType: 'image/png' }
+  const blocks = await fitAerieCodingPrompt(cwd, [
+    { type: 'text', text: 'n'.repeat(AERIE_CODING_MESSAGE_LIMIT + 1) },
+    image
+  ])
+  expect(blocks).toHaveLength(2)
+  expect(blocks[1]).toEqual(image)
+  expect(aeriePromptIntent(blocks)?.length).toBeLessThan(AERIE_CODING_MESSAGE_LIMIT)
 })
