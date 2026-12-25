@@ -13,7 +13,7 @@ import type { ContentBlock } from '../acp/generated/acp-protocol.generated'
 
 export const AERIE_CODING_MESSAGE_LIMIT = 20_000
 
-/** The message Aerie would submit, or null when a block is one it rejects. */
+/** The message Aerie would submit beside any images, or null when a block is one it rejects. */
 export function aeriePromptIntent(blocks: readonly ContentBlock[]): string | null {
   const parts: string[] = []
   for (const block of blocks) {
@@ -21,7 +21,7 @@ export function aeriePromptIntent(blocks: readonly ContentBlock[]): string | nul
       parts.push(block.text)
     } else if (block.type === 'resource_link') {
       parts.push(block.uri)
-    } else {
+    } else if (block.type !== 'image') {
       return null
     }
   }
@@ -82,5 +82,5 @@ export async function fitAerieCodingPrompt(
       `Aerie task-file reference is ${reference.trim().length} UTF-16 code units; maximum ${AERIE_CODING_MESSAGE_LIMIT}`
     )
   }
-  return [{ type: 'text', text: reference }]
+  return [{ type: 'text', text: reference }, ...blocks.filter((block) => block.type === 'image')]
 }
